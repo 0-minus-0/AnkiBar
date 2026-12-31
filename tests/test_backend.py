@@ -561,7 +561,7 @@ class ServiceTests(unittest.TestCase):
         self.home = Path(self.tmp.name)
         shell = {
             "bar": {"layout": {"right": [{
-                "id": "0m.ankibar",
+                "id": "0m0.ankibar",
                 "endpoint": f"http://127.0.0.1:{self.port}",
                 "autoSync": True, "syncOnClose": True,
             }]}}
@@ -802,7 +802,7 @@ class ServiceTests(unittest.TestCase):
 
     def test_summary_reports_offline_instead_of_crashing(self):
         shell = {"bar": {"layout": {"right": [{
-            "id": "0m.ankibar", "endpoint": "http://127.0.0.1:9",
+            "id": "0m0.ankibar", "endpoint": "http://127.0.0.1:9",
         }]}}}
         (self.home / ".config/omarchy/shell.json").write_text(json.dumps(shell))
         summary = Service(home=self.home).summary()

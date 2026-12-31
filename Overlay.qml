@@ -8,7 +8,7 @@ import "lib"
 import "lib/Format.js" as Format
 
 // Fullscreen review overlay, summoned by the shell (`omarchy-shell shell toggle
-// 0m.ankibar`). Same session and keys as the bar panel, on a
+// 0m0.ankibar`). Same session and keys as the bar panel, on a
 // larger surface with room for a bigger card face.
 Item {
   id: root
@@ -17,7 +17,7 @@ Item {
   property var manifest: null
   property bool opened: false
 
-  readonly property string pluginId: (root.manifest && root.manifest.id) || "0m.ankibar"
+  readonly property string pluginId: (root.manifest && root.manifest.id) || "0m0.ankibar"
   readonly property string pluginDir: decodeURIComponent(String(Qt.resolvedUrl(".")).replace(/^file:\/\//, "")).replace(/\/$/, "")
 
   property string fontFamily: Style.font.menuFamily
@@ -172,7 +172,7 @@ Item {
   function switchToPanel() {
     session.prepareHandoff(function(err) {
       root.dismiss()
-      Quickshell.execDetached(["omarchy-shell", "0m.ankibar", "toggle"])
+      Quickshell.execDetached(["omarchy-shell", "0m0.ankibar", "toggle"])
     })
   }
 

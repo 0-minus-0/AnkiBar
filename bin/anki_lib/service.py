@@ -22,7 +22,7 @@ from pathlib import Path
 
 from .render import render_html
 
-PLUGIN_ID = "0m.ankibar"
+PLUGIN_ID = "0m0.ankibar"
 DEFAULT_ENDPOINT = "http://127.0.0.1:8765"
 ALL_DECKS = "__all__"
 ZERO_COUNTS = {"new": 0, "learn": 0, "review": 0, "pending": 0, "total": 0}

@@ -18,7 +18,7 @@ Anki, reached through [AnkiConnect](https://foosoft.net/projects/anki-connect/).
 - **Real Anki** — `answerCards` writes to your collection with Anki's own
   scheduling and daily limits; `u` is Anki's undo; `y` is Anki's AnkiWeb sync.
 - **Two surfaces** — compact bar panel and a fullscreen overlay
-  (`Super + Ctrl + J`); `f` swaps between them keeping the card and answer.
+  (`Super + Alt + A`); `f` swaps between them keeping the card and answer.
 - **Your card styling** — each note type renders from its own Anki CSS:
   colours, accent bars, labels, dark palette, images and audio buttons.
 - **Deck picker, settings, sync** — choose decks with due counts, adjust the
@@ -47,17 +47,17 @@ omarchy plugin add https://github.com/0-minus-0/ankibar.git --enable
 Manual install from a checkout:
 
 ```bash
-git clone https://github.com/0-minus-0/ankibar.git ~/.config/omarchy/plugins/0m.ankibar
-omarchy plugin validate ~/.config/omarchy/plugins/0m.ankibar
-omarchy plugin enable 0m.ankibar --section right
+git clone https://github.com/0-minus-0/ankibar.git ~/.config/omarchy/plugins/0m0.ankibar
+omarchy plugin validate ~/.config/omarchy/plugins/0m0.ankibar
+omarchy plugin enable 0m0.ankibar --section right
 omarchy restart shell
 ```
 
-The plugin folder must be named `0m.ankibar`. Bind the overlay in
+The plugin folder must be named `0m0.ankibar`. Bind the overlay in
 `~/.config/hypr/bindings.lua`:
 
 ```lua
-o.bind("SUPER + CTRL + J", "Ankibar", "omarchy-shell shell toggle 0m.ankibar")
+o.bind("SUPER + ALT + A", "Ankibar", "omarchy-shell shell toggle 0m0.ankibar")
 ```
 
 Click the bar glyph to open the panel. **Anki in Docker or another machine?**
@@ -69,7 +69,7 @@ containerized Anki desktop see
 ## Quick start
 
 1. Start Anki with AnkiConnect installed.
-2. Open Ankibar (bar glyph or `Super + Ctrl + J`).
+2. Open Ankibar (bar glyph or `Super + Alt + A`).
 3. Press `s`, set the AnkiConnect URL, **Test connection**, **Save**.
 
 ## Keys
@@ -94,11 +94,11 @@ Audio never auto-plays: click a section's speaker button or press `p`.
 ## Remove
 
 ```bash
-omarchy plugin disable 0m.ankibar
-omarchy plugin remove 0m.ankibar
+omarchy plugin disable 0m0.ankibar
+omarchy plugin remove 0m0.ankibar
 ```
 
-For manual installs, delete `~/.config/omarchy/plugins/0m.ankibar/` and the
+For manual installs, delete `~/.config/omarchy/plugins/0m0.ankibar/` and the
 keybinding. Your Anki collection is never touched.
 
 ## More documentation

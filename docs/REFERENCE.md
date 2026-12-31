@@ -25,7 +25,7 @@ Example bar entry:
 
 ```json
 {
-  "id": "0m.ankibar",
+  "id": "0m0.ankibar",
   "endpoint": "http://<anki-host>:8765",
   "apiKey": "",
   "deck": "",
@@ -118,12 +118,12 @@ desktop, see
 ## Removal details
 
 ```bash
-omarchy plugin disable 0m.ankibar    # hide the widget and overlay
-omarchy plugin remove 0m.ankibar     # if installed with `omarchy plugin add`
+omarchy plugin disable 0m0.ankibar    # hide the widget and overlay
+omarchy plugin remove 0m0.ankibar     # if installed with `omarchy plugin add`
 ```
 
 If you copied the folder manually, delete
-`~/.config/omarchy/plugins/0m.ankibar/` and remove the keybinding from
+`~/.config/omarchy/plugins/0m0.ankibar/` and remove the keybinding from
 `~/.config/hypr/bindings.lua`. Optional leftovers you can delete:
 `~/.cache/omarchy-anki/` (cached card media) and
 `~/.local/state/omarchy/anki/` (last deck and handoff state). Your Anki

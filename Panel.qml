@@ -11,8 +11,8 @@ import "lib/Format.js" as Format
 // AnkiConnect bridge the fullscreen overlay uses.
 Panel {
   id: root
-  moduleName: "0m.ankibar"
-  ipcTarget: "0m.ankibar"
+  moduleName: "0m0.ankibar"
+  ipcTarget: "0m0.ankibar"
 
   readonly property string pluginDir: decodeURIComponent(String(Qt.resolvedUrl(".")).replace(/^file:\/\//, "")).replace(/\/$/, "")
   readonly property bool showCount: root.setting("showCount", true) !== false
@@ -127,7 +127,7 @@ Panel {
     session.prepareHandoff(function(err) {
       root.close()
       if (root.bar && typeof root.bar.run === "function")
-        root.bar.run("omarchy-shell shell toggle 0m.ankibar")
+        root.bar.run("omarchy-shell shell toggle 0m0.ankibar")
     })
   }
 

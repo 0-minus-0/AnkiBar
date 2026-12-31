@@ -1,11 +1,20 @@
 # Changelog
 
+## 1.0.1 — 2026-12-31
+
+- Plugin id changed to `0m0.ankibar` (folder, manifest, settings entry and
+  toggle command).
+- Overlay hotkey changed to `Super + Alt + A`.
+- README slimmed; details moved to `docs/REFERENCE.md`,
+  `docs/DEVELOPMENT.md` and `docs/STYLING.md`.
+- Screenshots refreshed without the deck picker.
+
 ## 1.0.0 — 2026-12-31
 
-First public release as **Ankibar** (`0m.ankibar`).
+First public release as **Ankibar** (`0m0.ankibar`).
 
 - Review your real Anki collection over AnkiConnect from the Omarchy bar panel
-  and a fullscreen overlay (`Super + Ctrl + J`), with Anki's own scheduling.
+  and a fullscreen overlay (`Super + Alt + A`), with Anki's own scheduling.
 - Real due counts, deck picker, undo, AnkiWeb sync (manual and automatic) and
   in-plugin connection settings with a test button.
 - One generic CSS renderer for every styled note type: reads the note type's

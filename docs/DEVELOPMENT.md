@@ -3,7 +3,7 @@
 ## Validation and tests
 
 ```bash
-cd ~/.config/omarchy/plugins/0m.ankibar
+cd ~/.config/omarchy/plugins/0m0.ankibar
 python3 -m unittest discover -s tests -v
 omarchy plugin validate .
 omarchy agent look plugin .
@@ -26,7 +26,7 @@ covers:
 ## Project layout
 
 ```
-manifest.json              plugin metadata (id: 0m.ankibar)
+manifest.json              plugin metadata (id: 0m0.ankibar)
 Panel.qml                  bar widget + compact popup panel
 Overlay.qml                fullscreen review overlay
 GradeButtons.qml           shared rating buttons
