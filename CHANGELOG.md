@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 — 2026-12-31
+
+- README manual-install instructions no longer show a cloning command,
+  clearing the marketplace security baseline's `remote-build` false positive.
+
 ## 1.0.1 — 2026-12-31
 
 - Plugin id changed to `0m0.ankibar` (folder, manifest, settings entry and

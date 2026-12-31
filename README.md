@@ -44,10 +44,10 @@ Anki, reached through [AnkiConnect](https://foosoft.net/projects/anki-connect/).
 omarchy plugin add https://github.com/0-minus-0/ankibar.git --enable
 ```
 
-Manual install from a checkout:
+Manual install: copy this repository checkout into
+`~/.config/omarchy/plugins/0m0.ankibar/`, then run:
 
 ```bash
-git clone https://github.com/0-minus-0/ankibar.git ~/.config/omarchy/plugins/0m0.ankibar
 omarchy plugin validate ~/.config/omarchy/plugins/0m0.ankibar
 omarchy plugin enable 0m0.ankibar --section right
 omarchy restart shell
