@@ -17,8 +17,9 @@ Anki, reached through [AnkiConnect](https://foosoft.net/projects/anki-connect/).
 
 - **Real Anki** — `answerCards` writes to your collection with Anki's own
   scheduling and daily limits; `u` is Anki's undo; `y` is Anki's AnkiWeb sync.
-- **Two surfaces** — compact bar panel and a fullscreen overlay
-  (`Super + Alt + A`); `f` swaps between them keeping the card and answer.
+- **Two surfaces** — bar glyph or `Super + Alt + A` opens the compact bar
+  panel; `f` swaps to the fullscreen overlay and back, keeping the card and
+  answer.
 - **Your card styling** — each note type renders from its own Anki CSS:
   colours, accent bars, labels, dark palette, images and audio buttons.
 - **Deck picker, settings, sync** — choose decks with due counts, adjust the
@@ -53,14 +54,17 @@ omarchy plugin enable 0m0.ankibar --section right
 omarchy restart shell
 ```
 
-The plugin folder must be named `0m0.ankibar`. Bind the overlay in
+The plugin folder must be named `0m0.ankibar`. Bind the compact panel in
 `~/.config/hypr/bindings.lua`:
 
 ```lua
-o.bind("SUPER + ALT + A", "Ankibar", "omarchy-shell shell toggle 0m0.ankibar")
+o.bind("SUPER + ALT + A", "Ankibar", "omarchy-shell 0m0.ankibar toggle")
 ```
 
-Click the bar glyph to open the panel. **Anki in Docker or another machine?**
+Click the bar glyph or press `Super + Alt + A` to open the bar panel; press `f`
+inside it for the fullscreen overlay (or run
+`omarchy-shell shell toggle 0m0.ankibar` directly to open the overlay).
+**Anki in Docker or another machine?**
 Install AnkiConnect there, expose port `8765`, and set the endpoint to
 `http://127.0.0.1:8765` (same PC) or `http://<anki-host>:8765` (remote). For a
 containerized Anki desktop see

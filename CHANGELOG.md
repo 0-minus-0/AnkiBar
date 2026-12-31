@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.3 — 2026-12-31
+
+- `Super + Alt + A` now opens the compact bar panel (same as clicking the bar
+  glyph); press `f` for the fullscreen overlay. The overlay is still available
+  directly with `omarchy-shell shell toggle 0m0.ankibar`.
+- README install/hotkey instructions updated.
+
 ## 1.0.2 — 2026-12-31
 
 - README manual-install instructions no longer show a cloning command,
