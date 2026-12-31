@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "id": "0m.ankibar",
+  "name": "Ankibar",
+  "version": "1.0.0",
+  "author": "0-minus-0",
+  "license": "MIT",
+  "description": "Review your real Anki decks from the Omarchy bar or a fullscreen overlay — Anki scheduling, AnkiWeb sync and styled cards over AnkiConnect.",
+  "kinds": [
+    "bar-widget",
+    "overlay"
+  ],
+  "keepLoaded": true,
+  "entryPoints": {
+    "barWidget": "Panel.qml",
+    "overlay": "Overlay.qml"
+  },
+  "barWidget": {
+    "displayName": "Ankibar",
+    "description": "Due count and a review panel for your real Anki collection over AnkiConnect.",
+    "category": "Productivity",
+    "aliases": [
+      "ankibar",
+      "anki",
+      "flashcards",
+      "cards",
+      "study",
+      "ankiconnect"
+    ],
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "endpoint": "http://127.0.0.1:8765",
+      "apiKey": "",
+      "deck": "",
+      "showCount": true,
+      "autoSync": true,
+      "syncOnClose": true,
+      "syncIdleSeconds": 60,
+      "activePollSeconds": 30,
+      "idlePollSeconds": 60
+    },
+    "schema": [
+      {
+        "key": "endpoint",
+        "type": "string",
+        "label": "AnkiConnect URL",
+        "defaultValue": "http://127.0.0.1:8765",
+        "description": "Base URL of the AnkiConnect endpoint, e.g. http://127.0.0.1:8765 for a local Anki install or a remote machine's address. Open the plugin and press s to edit and test it."
+      },
+      {
+        "key": "apiKey",
+        "type": "string",
+        "label": "AnkiConnect API key",
+        "defaultValue": "",
+        "description": "Only needed when AnkiConnect's apiKey is set."
+      },
+      {
+        "key": "deck",
+        "type": "string",
+        "label": "Default deck",
+        "defaultValue": "",
+        "description": "Deck to study when none has been picked yet. Blank picks the deck with the most due cards; use __all__ for all decks."
+      },
+      {
+        "key": "showCount",
+        "type": "boolean",
+        "label": "Show due count in the bar",
+        "defaultValue": true,
+        "description": "Show the number of waiting cards next to the bar glyph."
+      },
+      {
+        "key": "autoSync",
+        "type": "boolean",
+        "label": "Sync with AnkiWeb automatically",
+        "defaultValue": true,
+        "description": "After reviews, ask Anki to sync with AnkiWeb once you pause or close the surface. Manual sync (y) always works."
+      },
+      {
+        "key": "syncOnClose",
+        "type": "boolean",
+        "label": "Sync when closing",
+        "defaultValue": true,
+        "description": "When automatic sync is on, also sync as soon as a review surface closes."
+      },
+      {
+        "key": "syncIdleSeconds",
+        "type": "integer",
+        "label": "Auto-sync delay (seconds)",
+        "min": 5,
+        "max": 3600,
+        "step": 5,
+        "defaultValue": 60,
+        "description": "How long after your last answer an automatic sync runs."
+      },
+      {
+        "key": "activePollSeconds",
+        "type": "integer",
+        "label": "Refresh while open (seconds)",
+        "min": 5,
+        "max": 600,
+        "step": 5,
+        "defaultValue": 30,
+        "description": "How often an open panel or overlay rechecks Anki for cards that just came due or changed elsewhere."
+      },
+      {
+        "key": "idlePollSeconds",
+        "type": "integer",
+        "label": "Bar refresh while idle (seconds)",
+        "min": 10,
+        "max": 3600,
+        "step": 10,
+        "defaultValue": 60,
+        "description": "How often the closed bar widget refreshes its due count."
+      }
+    ]
+  }
+}
