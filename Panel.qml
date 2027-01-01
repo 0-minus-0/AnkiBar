@@ -24,10 +24,9 @@ Panel {
     if (!c) return false
     return (0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b) < 0.5
   }
-  readonly property int panelContentWidth: Style.space(340)
+  readonly property int panelContentWidth: Style.space(440)
+  readonly property int panelContentHeight: root.mode === "review" ? Style.space(520) : Style.space(600)
   readonly property int pending: session.pending
-  readonly property int faceMinHeight: Style.space(88)
-  readonly property int faceMaxHeight: Style.space(340)
 
   property string mode: "review"       // "review" | "decks" | "settings"
   property int pickerIndex: 0
@@ -268,8 +267,8 @@ Panel {
     fontSize: Style.bar.iconFont
     dimmed: root.pending === 0 || !session.connected || session.error !== ""
     tooltipText: !session.connected
-        ? "Anki — offline"
-        : (root.pending > 0 ? "Anki — " + root.pending + " due" : "Anki — nothing due")
+        ? "AnkiBar — offline"
+        : (root.pending > 0 ? "AnkiBar — " + root.pending + " due" : "AnkiBar — nothing due")
     onPressed: function(buttonCode) { root.toggle() }
   }
 
@@ -282,7 +281,7 @@ Panel {
     open: root.opened
     focusTarget: keyCatcher
     contentWidth: panel.fittedContentWidth(root.panelContentWidth)
-    contentHeight: panel.fittedContentHeight(column.implicitHeight, Style.space(640))
+    contentHeight: panel.fittedContentHeight(root.panelContentHeight, Style.space(650))
 
     Item {
       id: panelKeys
@@ -319,14 +318,16 @@ Panel {
       }
       onTextKey: function(t, modifiers) { root.textKey(t) }
 
-      Column {
+      Item {
         id: column
-        width: parent.width
-        spacing: Style.space(12)
+        anchors.fill: parent
 
         PanelHero {
-          width: parent.width
-          title: "Anki"
+          id: hero
+          anchors.top: parent.top
+          anchors.left: parent.left
+          anchors.right: parent.right
+          title: "AnkiBar"
           meta: Format.heroMeta(session, true)
           foreground: root.foreground
           fontFamily: root.fontFamily
@@ -388,12 +389,20 @@ Panel {
         }
 
         PanelSeparator {
-          width: parent.width
+          id: separator
+          anchors.top: hero.bottom
+          anchors.topMargin: Style.space(12)
+          anchors.left: parent.left
+          anchors.right: parent.right
           foreground: root.foreground
         }
 
         Item {
-          width: parent.width
+          id: sectionRow
+          anchors.top: separator.bottom
+          anchors.topMargin: Style.space(12)
+          anchors.left: parent.left
+          anchors.right: parent.right
           height: Math.max(sectionHeader.implicitHeight, syncStatus.implicitHeight)
 
           PanelSectionHeader {
@@ -420,10 +429,39 @@ Panel {
           }
         }
 
-        // ---- loading --------------------------------------------------
+        Text {
+          id: footer
+          anchors.bottom: parent.bottom
+          anchors.left: parent.left
+          anchors.right: parent.right
+          height: Style.space(34)
+          verticalAlignment: Text.AlignBottom
+          textFormat: Text.PlainText
+          horizontalAlignment: Text.AlignHCenter
+          wrapMode: Text.Wrap
+          text: root.footerText()
+          color: (root.notice !== "" && root.noticeUrgent) ? root.urgent : root.foreground
+          opacity: root.notice !== "" ? (root.noticeUrgent ? 0.95 : 0.75) : 0.4
+          font.family: root.fontFamily
+          font.pixelSize: Style.font.caption
+          lineHeight: 1.15
+        }
+
+
+        Item {
+          id: body
+          anchors.top: sectionRow.bottom
+          anchors.topMargin: Style.space(12)
+          anchors.left: parent.left
+          anchors.right: parent.right
+          anchors.bottom: footer.top
+          anchors.bottomMargin: Style.space(10)
+
         Text {
           visible: root.mode === "review" && session.loading
-          width: parent.width
+          anchors.verticalCenter: parent.verticalCenter
+          anchors.left: parent.left
+          anchors.right: parent.right
           horizontalAlignment: Text.AlignHCenter
           textFormat: Text.PlainText
           wrapMode: Text.Wrap
@@ -436,11 +474,12 @@ Panel {
           bottomPadding: Style.space(18)
         }
 
-        // ---- offline / error ------------------------------------------
         Column {
           visible: root.mode === "review" && !session.loading
                    && (!session.connected || session.error !== "")
-          width: parent.width
+          anchors.verticalCenter: parent.verticalCenter
+          anchors.left: parent.left
+          anchors.right: parent.right
           spacing: Style.space(6)
           topPadding: Style.space(8)
           bottomPadding: Style.space(8)
@@ -469,11 +508,12 @@ Panel {
           }
         }
 
-        // ---- nothing due ----------------------------------------------
         Column {
           visible: root.mode === "review" && !session.loading && session.connected
                    && session.error === "" && !session.hasCard
-          width: parent.width
+          anchors.verticalCenter: parent.verticalCenter
+          anchors.left: parent.left
+          anchors.right: parent.right
           spacing: Style.space(4)
           topPadding: Style.space(10)
           bottomPadding: Style.space(10)
@@ -502,143 +542,169 @@ Panel {
           }
         }
 
-        // ---- card face ------------------------------------------------
-        Item {
-          id: faceArea
-          visible: root.mode === "review" && session.hasCard
-          width: parent.width
-          height: Math.min(Math.max(faceColumn.implicitHeight, Math.min(root.faceMinHeight, root.faceMaxHeight)), root.faceMaxHeight)
-          clip: true
 
-          Flickable {
-            id: faceScroll
+          Item {
+            id: reviewArea
             anchors.fill: parent
-            contentWidth: width
-            contentHeight: faceColumn.implicitHeight
-            boundsBehavior: Flickable.StopAtBounds
-            flickableDirection: Flickable.VerticalFlick
-            interactive: contentHeight > height
-            clip: true
+            visible: root.mode === "review" && session.hasCard
 
-            CardFace {
-              id: faceColumn
-              width: faceScroll.width
-              blocks: session.hasCard ? (session.revealed ? session.current.answer : session.current.question) : []
-              foreground: root.foreground
-              accent: Commons.Color.accent
-              fontFamily: root.fontFamily
-              fontSize: session.revealed ? Style.font.body : Style.font.subtitle
-              labelSize: Math.max(9, Math.round(Style.font.bodySmall * 0.82))
-              fontScale: 0.68
-              maxImageWidth: Math.min(Style.space(260), Math.round(root.panelContentWidth * 0.72))
-              maxImageHeight: Style.space(150)
-              blockSpacing: Style.space(6)
-              playingUri: audio.playingUri
-              darkTheme: root.darkTheme
-              onAudioRequested: function(uri) { audio.playUri(uri) }
-            }
-          }
-
-          // Fade at the bottom edge while more of the face is below the fold.
-          Rectangle {
+          Item {
+            id: faceArea
+            anchors.top: parent.top
             anchors.left: parent.left
             anchors.right: parent.right
-            anchors.bottom: parent.bottom
-            height: Style.space(22)
-            visible: faceScroll.contentHeight > faceArea.height + 1
-                     && faceScroll.contentY < faceScroll.contentHeight - faceArea.height - 1
-            gradient: Gradient {
-              GradientStop { position: 0.0; color: "transparent" }
-              GradientStop { position: 1.0; color: Commons.Color.menu.background }
+            anchors.bottom: reviewButtons.top
+            anchors.bottomMargin: Style.space(12)
+            clip: true
+
+            Flickable {
+              id: faceScroll
+              anchors.fill: parent
+              contentWidth: width
+              contentHeight: faceColumn.implicitHeight
+              boundsBehavior: Flickable.StopAtBounds
+              flickableDirection: Flickable.VerticalFlick
+              interactive: contentHeight > height
+              clip: true
+
+              CardFace {
+                id: faceColumn
+                width: faceScroll.width
+                blocks: session.hasCard ? (session.revealed ? session.current.answer : session.current.question) : []
+                foreground: root.foreground
+                accent: Commons.Color.accent
+                fontFamily: root.fontFamily
+                fontSize: session.revealed ? Style.font.body : Style.font.subtitle
+                labelSize: Math.max(9, Math.round(Style.font.bodySmall * 0.82))
+                fontScale: 0.68
+                maxImageWidth: Math.min(Style.space(320), Math.round(root.panelContentWidth * 0.72))
+                maxImageHeight: Style.space(200)
+                blockSpacing: Style.space(6)
+                playingUri: audio.playingUri
+                darkTheme: root.darkTheme
+                onAudioRequested: function(uri) { audio.playUri(uri) }
+              }
+            }
+
+            // Fade at the bottom edge while more of the face is below the fold.
+            Rectangle {
+              anchors.left: parent.left
+              anchors.right: parent.right
+              anchors.bottom: parent.bottom
+              height: Style.space(22)
+              visible: faceScroll.contentHeight > faceArea.height + 1
+                       && faceScroll.contentY < faceScroll.contentHeight - faceArea.height - 1
+              gradient: Gradient {
+                GradientStop { position: 0.0; color: "transparent" }
+                GradientStop { position: 1.0; color: Commons.Color.menu.background }
+              }
+            }
+
+            // Slim scroll thumb, shown only when the card continues off-screen.
+            Rectangle {
+              readonly property real overflow: Math.max(1, faceScroll.contentHeight - faceArea.height)
+              visible: faceScroll.contentHeight > faceArea.height + 1
+              anchors.right: parent.right
+              anchors.rightMargin: 1
+              y: {
+                if (!visible) return 0
+                var travel = Math.max(0, faceArea.height - height)
+                return Math.max(0, Math.min(travel, (faceScroll.contentY / overflow) * travel))
+              }
+              width: 3
+              height: Math.max(22, Math.round(faceArea.height * faceArea.height / Math.max(1, faceScroll.contentHeight)))
+              radius: 1.5
+              color: root.foreground
+              opacity: 0.35
             }
           }
 
-          // Slim scroll thumb, shown only when the card continues off-screen.
-          Rectangle {
-            readonly property real overflow: Math.max(1, faceScroll.contentHeight - faceArea.height)
-            visible: faceScroll.contentHeight > faceArea.height + 1
+
+            Item {
+              id: reviewButtons
+              anchors.left: parent.left
+              anchors.right: parent.right
+              anchors.bottom: parent.bottom
+              height: Math.max(showAnswerButton.visible ? showAnswerButton.implicitHeight : 0,
+                               gradeButtons.visible ? gradeButtons.implicitHeight : 0)
+
+          Button {
+            id: showAnswerButton
+            visible: root.mode === "review" && session.hasCard && !session.revealed
+            anchors.top: parent.top
+            anchors.left: parent.left
             anchors.right: parent.right
-            anchors.rightMargin: 1
-            y: {
-              if (!visible) return 0
-              var travel = Math.max(0, faceArea.height - height)
-              return Math.max(0, Math.min(travel, (faceScroll.contentY / overflow) * travel))
-            }
-            width: 3
-            height: Math.max(22, Math.round(faceArea.height * faceArea.height / Math.max(1, faceScroll.contentHeight)))
-            radius: 1.5
-            color: root.foreground
-            opacity: 0.35
+            text: "Show answer"
+            bordered: true
+            foreground: root.foreground
+            accent: Commons.Color.accent
+            fontFamily: root.fontFamily
+            fontSize: Style.font.body
+            onClicked: session.reveal()
           }
-        }
 
-        // ---- reveal / grade -------------------------------------------
-        Button {
-          visible: root.mode === "review" && session.hasCard && !session.revealed
-          width: parent.width
-          text: "Show answer"
-          bordered: true
-          foreground: root.foreground
-          accent: Commons.Color.accent
-          fontFamily: root.fontFamily
-          fontSize: Style.font.body
-          onClicked: session.reveal()
-        }
 
-        GradeButtons {
-          visible: root.mode === "review" && session.hasCard && session.revealed
-          width: parent.width
-          labels: session.hasCard ? (session.current.nextReviews || []) : []
-          foreground: root.foreground
-          urgent: root.urgent
-          fontFamily: root.fontFamily
-          fontSize: Style.font.bodySmall
-          captionSize: Style.font.caption
-          enabled: !session.busy && !session.syncInFlight
-          onGraded: function(ease) { root.grade(ease) }
-        }
+          GradeButtons {
+            id: gradeButtons
+            visible: root.mode === "review" && session.hasCard && session.revealed
+            anchors.top: parent.top
+            anchors.left: parent.left
+            anchors.right: parent.right
+            labels: session.hasCard ? (session.current.nextReviews || []) : []
+            foreground: root.foreground
+            urgent: root.urgent
+            fontFamily: root.fontFamily
+            fontSize: Style.font.bodySmall
+            captionSize: Style.font.caption
+            enabled: !session.busy && !session.syncInFlight
+            onGraded: function(ease) { root.grade(ease) }
+          }
 
-        // ---- deck picker ----------------------------------------------
-        DeckPicker {
-          visible: root.mode === "decks"
-          width: parent.width
-          decks: session.decks
-          currentDeck: session.deck
-          selectedIndex: root.pickerIndex
-          foreground: root.foreground
-          accent: Commons.Color.accent
-          fontFamily: root.fontFamily
-          compact: true
-          maxListHeight: Style.space(280)
-          onHovered: function(i) { root.pickerIndex = i }
-          onChosen: function(name) { root.chooseDeck(name) }
-        }
+            }
+          }
 
-        // ---- settings --------------------------------------------------
-        SettingsView {
-          id: settingsView
-          visible: root.mode === "settings"
-          session: session
-          foreground: root.foreground
-          accent: Commons.Color.accent
-          urgent: root.urgent
-          fontFamily: root.fontFamily
-          compact: true
-          onSaveRequested: function(values) { root.saveSettings(values) }
-          onCancelRequested: root.closeSettings()
-        }
+          DeckPicker {
+            visible: root.mode === "decks"
+            anchors.top: parent.top
+            anchors.left: parent.left
+            anchors.right: parent.right
+            decks: session.decks
+            currentDeck: session.deck
+            selectedIndex: root.pickerIndex
+            foreground: root.foreground
+            accent: Commons.Color.accent
+            fontFamily: root.fontFamily
+            compact: true
+            maxListHeight: Style.space(380)
+            onHovered: function(i) { root.pickerIndex = i }
+            onChosen: function(name) { root.chooseDeck(name) }
+          }
 
-        Text {
-          textFormat: Text.PlainText
-          width: parent.width
-          horizontalAlignment: Text.AlignHCenter
-          wrapMode: Text.Wrap
-          text: root.footerText()
-          color: (root.notice !== "" && root.noticeUrgent) ? root.urgent : root.foreground
-          opacity: root.notice !== "" ? (root.noticeUrgent ? 0.95 : 0.75) : 0.4
-          font.family: root.fontFamily
-          font.pixelSize: Style.font.caption
-          lineHeight: 1.15
+
+          Flickable {
+            id: settingsFlick
+            visible: root.mode === "settings"
+            anchors.fill: parent
+            clip: true
+            contentWidth: width
+            contentHeight: settingsView.implicitHeight
+            interactive: contentHeight > height
+            boundsBehavior: Flickable.StopAtBounds
+
+            SettingsView {
+              id: settingsView
+              width: settingsFlick.width
+              session: session
+              foreground: root.foreground
+              accent: Commons.Color.accent
+              urgent: root.urgent
+              fontFamily: root.fontFamily
+              compact: true
+              onSaveRequested: function(values) { root.saveSettings(values) }
+              onCancelRequested: root.closeSettings()
+            }
+
+          }
         }
       }
       }

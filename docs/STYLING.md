@@ -1,7 +1,7 @@
-# Styling: how Ankibar renders cards
+# Styling: how AnkiBar renders cards
 
 Anki stores styling in the **note type** (its *Styling* box), not in the deck,
-and a deck can mix note types. Ankibar receives that CSS with every card from
+and a deck can mix note types. AnkiBar receives that CSS with every card from
 AnkiConnect and renders it through one generic CSS pipeline — no per-deck
 configuration and no hand-written per-note-type adapters.
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.4 — 2026-12-31
+
+- Visible name is now **AnkiBar** everywhere (manifest, panel and overlay
+  headers, bar tooltip, docs); plugin id stays `0m0.ankibar`.
+- Compact bar panel now matches AnkiVocab's panel size (440 wide, 520 review /
+  600 deck picker & settings, capped at 650), with the footer pinned at the
+  bottom and the card face using the available height.
+- Screenshots and preview refreshed; GitHub repo renamed to `AnkiBar`.
+
 ## 1.0.3 — 2026-12-31
 
 - `Super + Alt + A` now opens the compact bar panel (same as clicking the bar
@@ -23,7 +32,7 @@
 
 ## 1.0.0 — 2026-12-31
 
-First public release as **Ankibar** (`0m0.ankibar`).
+First public release as **AnkiBar** (`0m0.ankibar`).
 
 - Review your real Anki collection over AnkiConnect from the Omarchy bar panel
   and a fullscreen overlay (`Super + Alt + A`), with Anki's own scheduling.

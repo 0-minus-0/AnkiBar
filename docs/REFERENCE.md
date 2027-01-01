@@ -1,4 +1,4 @@
-# Ankibar reference
+# AnkiBar reference
 
 Detailed settings, behaviour, troubleshooting and security notes. For install
 and everyday keys see the [README](../README.md).
@@ -52,7 +52,7 @@ moment you grade — sync only propagates it to AnkiWeb (and pulls remote change
   the overlay/panel closes (if `autoSync` and `syncOnClose` are on and you
   answered something).
 
-How often Ankibar talks to Anki:
+How often AnkiBar talks to Anki:
 
 - **Closed bar widget**: one `getDeckStats` poll per `idlePollSeconds` (60s).
 - **On open**: full queue rebuild (`open_session`).
@@ -66,7 +66,7 @@ How often Ankibar talks to Anki:
 ## Anki in Docker or another machine
 
 Install AnkiConnect in that Anki instance, expose its port (`8765`), and point
-Ankibar's endpoint at it: `http://127.0.0.1:8765` if the container runs on this
+AnkiBar's endpoint at it: `http://127.0.0.1:8765` if the container runs on this
 PC, or `http://<anki-host>:8765` for a remote host. For a containerized Anki
 desktop, see
 [mlcivilengineer/anki-desktop-docker](https://github.com/mlcivilengineer/anki-desktop-docker).
@@ -77,12 +77,12 @@ desktop, see
   enabled in that profile? Can this machine reach port `8765`? For remote or
   Docker Anki, make sure AnkiConnect binds to `0.0.0.0` and the port is
   published/reachable.
-- **AnkiConnect asks for a key** — enter the same `apiKey` in Ankibar's
+- **AnkiConnect asks for a key** — enter the same `apiKey` in AnkiBar's
   settings.
 - **Sync fails** — log the Anki profile into AnkiWeb, or resolve a full-sync
   conflict in Anki Desktop first. Reviews themselves are already saved locally.
 - **Wrong deck** — press `d` to pick another deck, or clear `deck` in settings
-  so Ankibar chooses the deck with the most due cards.
+  so AnkiBar chooses the deck with the most due cards.
 - **Settings saved but values look old** — run `omarchy restart shell` after
   changing QML, or press `r` to reload from Anki.
 
@@ -111,7 +111,7 @@ desktop, see
   padding and light/dark palettes; `anki_lib/style.py` holds shared colour and
   length helpers. Neither executes scripts or loads remote stylesheets/fonts.
 - Every AnkiConnect call sends `{"action", "version": 6, "params": {...}}`.
-- Ankibar runs as an Omarchy shell plugin with your user's permissions. If
+- AnkiBar runs as an Omarchy shell plugin with your user's permissions. If
   AnkiConnect is exposed beyond `localhost`, protect port `8765` with a
   firewall and/or an AnkiConnect API key.
 

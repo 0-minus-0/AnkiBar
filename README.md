@@ -1,15 +1,15 @@
 <p align="center">
-  <img src="preview.png" alt="Ankibar showing a styled flashcard in the overlay" width="820">
+  <img src="preview.png" alt="AnkiBar showing a styled flashcard in the overlay" width="820">
 </p>
 
-<h1 align="center">Ankibar</h1>
+<h1 align="center">AnkiBar</h1>
 
 <p align="center">
   Review your <strong>real Anki decks</strong> from the Omarchy bar or fullscreen overlay —
   real scheduling, AnkiWeb sync and your cards' own styling, over AnkiConnect.
 </p>
 
-Ankibar is a native Omarchy front end for Anki. Your collection stays in Anki:
+AnkiBar is a native Omarchy front end for Anki. Your collection stays in Anki:
 cards, due counts, the scheduler (SM-2 / FSRS), undo and sync all happen inside
 Anki, reached through [AnkiConnect](https://foosoft.net/projects/anki-connect/).
 
@@ -42,7 +42,7 @@ Anki, reached through [AnkiConnect](https://foosoft.net/projects/anki-connect/).
 ## Install
 
 ```bash
-omarchy plugin add https://github.com/0-minus-0/ankibar.git --enable
+omarchy plugin add https://github.com/0-minus-0/AnkiBar.git --enable
 ```
 
 Manual install: copy this repository checkout into
@@ -58,7 +58,7 @@ The plugin folder must be named `0m0.ankibar`. Bind the compact panel in
 `~/.config/hypr/bindings.lua`:
 
 ```lua
-o.bind("SUPER + ALT + A", "Ankibar", "omarchy-shell 0m0.ankibar toggle")
+o.bind("SUPER + ALT + A", "AnkiBar", "omarchy-shell 0m0.ankibar toggle")
 ```
 
 Click the bar glyph or press `Super + Alt + A` to open the bar panel; press `f`
@@ -73,7 +73,7 @@ containerized Anki desktop see
 ## Quick start
 
 1. Start Anki with AnkiConnect installed.
-2. Open Ankibar (bar glyph or `Super + Alt + A`).
+2. Open AnkiBar (bar glyph or `Super + Alt + A`).
 3. Press `s`, set the AnkiConnect URL, **Test connection**, **Save**.
 
 ## Keys

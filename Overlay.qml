@@ -379,7 +379,7 @@ Item {
 
           PanelHero {
             width: parent.width
-            title: "Anki"
+            title: "AnkiBar"
             meta: Format.heroMeta(session)
             foreground: root.foreground
             fontFamily: root.fontFamily

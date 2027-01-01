@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "0m0.ankibar",
-  "name": "Ankibar",
-  "version": "1.0.3",
+  "name": "AnkiBar",
+  "version": "1.0.4",
   "author": "0-minus-0",
   "license": "MIT",
   "description": "Review your real Anki decks from the Omarchy bar or a fullscreen overlay — Anki scheduling, AnkiWeb sync and styled cards over AnkiConnect.",
@@ -16,7 +16,7 @@
     "overlay": "Overlay.qml"
   },
   "barWidget": {
-    "displayName": "Ankibar",
+    "displayName": "AnkiBar",
     "description": "Due count and a review panel for your real Anki collection over AnkiConnect.",
     "category": "Productivity",
     "aliases": [
